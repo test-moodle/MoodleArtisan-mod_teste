@@ -1,0 +1,52 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_teste/view_page
+
+    Main activity view template for mod_teste.
+
+    Example context (json):
+    {
+        "instancename": "Sample Teste",
+        "timemodified": "Monday, 7 December 2026, 10:00 AM",
+        "cmid": 12,
+        "apiurl": "/api/rest/v2/mod_teste/instances/12/summary"
+    }
+}}
+<div id="mod-teste-root-{{uniqid}}" class="mod-teste-view" data-region="mod-teste-view" data-cmid="{{cmid}}">
+    <h2 class="h4 mb-2">{{instancename}}</h2>
+    <p class="small text-muted mb-0">
+        {{#str}} lastupdated, teste {{/str}}: {{timemodified}}
+    </p>
+    <div class="mt-3">
+        <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-action="refresh"
+            data-cmid="{{cmid}}"
+            data-url="{{apiurl}}"
+        >
+            {{#str}} refreshsummary, teste {{/str}}
+        </button>
+        <span class="small text-muted ms-2" data-field="status" role="status" aria-live="polite"></span>
+    </div>
+</div>
+{{#js}}
+require(['mod_teste/main'], function(Main) {
+    Main.init('mod-teste-root-{{uniqid}}');
+});
+{{/js}}

@@ -1,0 +1,14 @@
+/**
+ * Scoped styles for mod_teste.
+ *
+ * @package    mod_teste
+ * @copyright  2026 Eduardo Kraus <kraus@eduardokraus.com>
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+.mod-teste-view {
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: var(--bs-border-radius, 0.5rem);
+    padding: 1.25rem;
+    background-color: var(--bs-body-bg, #ffffff);
+}

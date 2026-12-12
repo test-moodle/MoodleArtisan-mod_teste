@@ -1,0 +1,12 @@
+{
+    "name": "eduardokraus/moodle-mod-teste",
+    "description": "Teste plugin for Moodle 5.3+.",
+    "type": "moodle-mod",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.3"
+    },
+    "extra": {
+        "installer-name": "teste"
+    }
+}
